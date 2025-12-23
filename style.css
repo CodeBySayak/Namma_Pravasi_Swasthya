@@ -1,0 +1,555 @@
+:root {
+    /* Color Palette - Updated to match Bootstrap primary if needed, but keeping custom */
+    --primary-color: #0d6efd;
+    /* Bootstrap Blue */
+    --primary-hover: #0b5ed7;
+    --secondary-color: #198754;
+    /* Bootstrap Green */
+    --accent-color: #ffc107;
+    --danger-color: #dc3545;
+    --background-light: #f8f9fa;
+    --background-white: #ffffff;
+    --text-dark: #212529;
+    --text-muted: #6c757d;
+    --border-color: #dee2e6;
+
+    /* Spacing */
+    --navbar-height: 60px;
+    --sidebar-width: 250px;
+    --right-panel-width: 300px;
+}
+
+/* Reset tweaks handled by Bootstrap, but keeping custom structure */
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--background-light);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* App Container - ensuring flex works with specific heights */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Navbar overrides */
+.navbar {
+    height: var(--navbar-height);
+    background-color: var(--primary-color) !important;
+    /* Override Bootstrap bg */
+    padding: 0 1rem;
+    flex-shrink: 0;
+    position: relative;
+    /* Added for absolute centering of logo */
+}
+
+.logo {
+    /* Removed absolute centering */
+    text-align: left;
+}
+
+.logo h1 {
+    color: white;
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+/* Ensure right side controls stay right */
+.nav-controls {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#lang-toggle {
+    color: white !important;
+    border-color: white;
+}
+
+/* Mobile Menu Toggle */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+    z-index: 1050;
+}
+
+.mobile-menu-toggle span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Main Layout Grid */
+.main-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+/* Main Layout Grid */
+.main-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--background-white);
+    border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.nav-links {
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links li button {
+    width: 100%;
+    text-align: left;
+    padding: 1rem 1.5rem;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--background-light);
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text-dark);
+    transition: all 0.2s;
+}
+
+.nav-links li button:hover {
+    background-color: var(--background-light);
+    color: var(--primary-color);
+}
+
+.nav-links li button.active {
+    background-color: #e7f1ff;
+    color: var(--primary-color);
+    border-left: 4px solid var(--primary-color);
+    font-weight: 600;
+}
+
+/* Content Area */
+.content-area {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+    padding-bottom: 100px;
+    /* Space for footer if fixed, or just breathing room */
+}
+
+.footer {
+    background-color: #343a40;
+    /* Dark background */
+    color: #f8f9fa;
+    /* Light text */
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: auto;
+    /* Push to bottom if in flex container */
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Right Panel */
+.right-panel {
+    width: var(--right-panel-width);
+    background-color: var(--background-white);
+    border-left: 1px solid var(--border-color);
+    overflow-y: auto;
+    padding: 1rem;
+    flex-shrink: 0;
+}
+
+.right-panel.hidden {
+    display: none;
+}
+
+.subtopic-list li button {
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.subtopic-list li button:hover {
+    background-color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Chatbot - Premium Design */
+.chatbot-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-family: 'Inter', sans-serif;
+}
+
+.chatbot-toggle-btn {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0d6efd, #0043a8);
+    color: white;
+    border: none;
+    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.4);
+    cursor: pointer;
+    font-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.chatbot-toggle-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.7);
+    animation: pulse-blue 2s infinite;
+    z-index: -1;
+}
+
+@keyframes pulse-blue {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.7);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 20px rgba(13, 110, 253, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0);
+    }
+}
+
+.chatbot-toggle-btn .icon {
+    font-size: 1.8rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.chatbot-toggle-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(13, 110, 253, 0.5);
+}
+
+.chatbot-window {
+    width: 350px;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transform-origin: bottom right;
+    animation: slideInUp 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.chat-header {
+    background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+    color: white;
+    padding: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.chat-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.close-btn:hover {
+    opacity: 1;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.bot {
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border-bottom-left-radius: 2px;
+    align-self: flex-start;
+    color: #333;
+}
+
+.message.user {
+    background-color: #0d6efd;
+    color: white;
+    border-bottom-right-radius: 2px;
+    align-self: flex-end;
+    box-shadow: 0 2px 5px rgba(13, 110, 253, 0.3);
+}
+
+.chat-input-area {
+    padding: 1rem;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.chat-input-area input:focus {
+    border-color: #0d6efd;
+}
+
+.chat-input-area button {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.chat-input-area button:hover {
+    background-color: #0b5ed7;
+}
+
+/* Base Hidden Class */
+.hidden {
+    display: none !important;
+}
+
+/* Topics Toggle Button (Mobile) */
+.topics-toggle-btn {
+    position: fixed;
+    top: 80px;
+    right: 0;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 1030;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.topics-toggle-btn:hover {
+    padding-right: 20px;
+}
+
+.topics-toggle-btn.hidden {
+    display: none !important;
+}
+
+/* Carousel Customization */
+.carousel-item {
+    height: auto;
+    /* Let it adapt to content if needed, or stick to fixed */
+    min-height: auto;
+    max-height: none;
+    background-color: transparent;
+    /* No black background */
+    display: block;
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.5);
+    /* Slight dark overlay for text readability */
+    backdrop-filter: blur(2px);
+    border-radius: 12px;
+    bottom: 2rem;
+    padding: 1.5rem;
+}
+
+
+
+/* Hospital Cards */
+.hospital-card {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: white;
+    transition: transform 0.2s;
+}
+
+.hospital-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.tag-free {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.tag-low {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.tag-emergency {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .right-panel {
+        position: fixed;
+        right: 0;
+        top: var(--navbar-height);
+        bottom: 0;
+        z-index: 1040;
+        transform: translateX(100%);
+        transition: transform 0.3s;
+        box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .right-panel.active {
+        /* Logic needed in JS to toggle this class if we want slide out */
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .topics-toggle-btn {
+        display: block !important;
+        /* Force show if not hidden by JS */
+    }
+
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: var(--navbar-height);
+        bottom: 0;
+        z-index: 1040;
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .carousel-item {
+        height: auto;
+    }
+
+    .content-area {
+        padding: 1rem;
+    }
+}
